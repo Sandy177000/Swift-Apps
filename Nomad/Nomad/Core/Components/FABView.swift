@@ -16,16 +16,16 @@ struct FABMenuItem: Identifiable {
 struct FABView: View {
     @Binding var isExpanded: Bool
     var menuItems: [FABMenuItem]
-    var fabSize: CGFloat = 56
+    var fabSize: CGFloat = 50
 
     var body: some View {
         ZStack {
             if isExpanded {
                 overlay
             }
-            VStack {
+            HStack {
                 Spacer()
-                HStack {
+                VStack {
                     Spacer()
                     FAB
                 }
@@ -33,6 +33,7 @@ struct FABView: View {
         }
     }
     
+    // ADD: haptic sound effects of rotating screw or something like that
     func toggleExpanded() {
         withAnimation(.spring()) {
             isExpanded.toggle()
@@ -46,7 +47,7 @@ extension FABView {
             .opacity(0.3)
             .ignoresSafeArea()
             .onTapGesture {
-                toggleExpanded()
+                isExpanded = false
             }
     }
     
@@ -57,20 +58,18 @@ extension FABView {
                 .frame(width: 45, height: 45)
                 .overlay(content: {item.view})
                 .opacity(isExpanded ? 1 : 0)
-                .offset(y: isExpanded ? 0 : 40)
-                .animation(.spring(), value: isExpanded)
-                .padding(.trailing, 6)
+                .offset(x: isExpanded ? 0 : 40)
+                .animation(.bouncy, value: isExpanded)
         }
     }
     
     var FAB: some View {
-        VStack(alignment: .trailing, spacing: 16) {
+        HStack(alignment: .center) {
             itemView
-
             Button {
                 toggleExpanded()
             } label: {
-                Circle()
+                RoundedRectangle(cornerRadius: 30)
                     .frame(width: fabSize, height: fabSize)
                     .overlay(
                         Image(systemName: "plus")
@@ -80,9 +79,9 @@ extension FABView {
                     )
                     .shadow(radius: 6)
             }
-            .padding(.bottom, 25)
         }
-        .padding(.trailing, 24)
+        .padding(.trailing, 25)
+        .padding(.bottom, 25)
     }
 }
 

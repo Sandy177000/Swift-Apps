@@ -9,7 +9,7 @@ import SwiftUI
 
 struct MemoriesView: View {
     var body: some View {
-        Text("MemoriesView")
+        Text("In this store the exact journey of the user, show the track with the map and photos")
     }
 }
 

@@ -34,7 +34,6 @@ struct CameraView: UIViewControllerRepresentable {
         Coordinator(self)
     }
 
-    // MARK: - Coordinator
 
     class Coordinator: NSObject,
                        UIImagePickerControllerDelegate,

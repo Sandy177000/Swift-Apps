@@ -16,7 +16,7 @@ struct RouteMapView: UIViewRepresentable {
     var coordinates: [CLLocationCoordinate2D]
     var polylineColor: UIColor = UIColor.blue
     var polylinewidth: CGFloat = 4
-    var groupedLogsByLocation: [LocationKey: [TravelLog]]
+    var pointAnnotations: [PointAnnotation]
     @Binding var selectedPointAnnotation: PointAnnotation?
     var recenterTriggered: Bool = false
 
@@ -31,7 +31,7 @@ struct RouteMapView: UIViewRepresentable {
             top: 75,
             left: 16,
             bottom: 16,
-            right: 16
+            right: 25
         )
         mapView.setRegion(region, animated: false)
         return mapView
@@ -45,8 +45,8 @@ struct RouteMapView: UIViewRepresentable {
         if context.coordinator.lastRecenterTriggered != recenterTriggered {
             context.coordinator.lastRecenterTriggered = recenterTriggered
             mapView.setRegion(region, animated: true)
-        } else if abs(mapView.region.center.latitude - region.center.latitude) > 0.00001 ||
-                  abs(mapView.region.center.longitude - region.center.longitude) > 0.00001 {
+        } else if abs(mapView.region.center.latitude - region.center.latitude) > 0.0000001 ||
+                  abs(mapView.region.center.longitude - region.center.longitude) > 0.0000001 {
             mapView.setRegion(region, animated: true)
         }
     }
@@ -66,12 +66,16 @@ struct RouteMapView: UIViewRepresentable {
         mapView.addOverlay(polyline)
     }
     
+//    var logsGroupedByLocation: [LocationKey: [TravelLog]] {
+//        Dictionary(grouping: travelLogs) { $0.locationKey }
+//    }
+    
     func manageAnnotations(_ mapView: MKMapView) {
         // Remove old photo pins
         mapView.removeAnnotations(mapView.annotations.filter { $0 is PointAnnotation })
         // Add photo pins/annotations list according to location
-        let annotations = groupedLogsByLocation.map { (_, logs) in PointAnnotation(logs: logs)}
-        mapView.addAnnotations(annotations)
+//        let annotations = logsGroupedByLocation.map { (_, logs) in PointAnnotation(logs: logs)}
+        mapView.addAnnotations(pointAnnotations)
     }
     
     

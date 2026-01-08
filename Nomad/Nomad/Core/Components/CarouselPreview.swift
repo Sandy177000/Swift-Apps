@@ -15,8 +15,7 @@ struct CarouselPreview: View {
 
         var body: some View {
             VStack(spacing: 12) {
-
-                // Paging carousel
+                // 
                 TabView(selection: $selectedIndex) {
                     ForEach(Array(logs.enumerated()), id: \.element.id) { index, log in
                         Image(uiImage: UIImage(data: log.photoData)!)
@@ -29,7 +28,7 @@ struct CarouselPreview: View {
                 }
                 .tabViewStyle(.page(indexDisplayMode: .automatic))
 
-                // Metadata
+
                 VStack(spacing: 4) {
                     Text(logs[selectedIndex].date, style: .date)
                         .font(.headline)

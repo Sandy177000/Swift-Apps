@@ -10,36 +10,20 @@ import MapKit
 import PhotosUI
 
 struct ExploreView: View {
-    @EnvironmentObject private var locationManager: LocationManager
-    @EnvironmentObject private var photoService: PhotoService
-    @StateObject private var routeService = RouteService()
-    
-    @State private var region = MKCoordinateRegion(
-        center: CLLocationCoordinate2D(
-                    latitude: 37.334722,
-                    longitude: -122.008889),
-        span: MKCoordinateSpan(
-                latitudeDelta: 0.01,
-                longitudeDelta: 0.01
-        )
-    )
+    @ObservedObject var vm: ExploreViewModel
     
     @State private var selectedItem: PhotosPickerItem?
     @State private var showCamera: Bool = false
-    
-    
     @State private var selectedPointAnnotation: PointAnnotation?
+    @State private var isFABExpanded = false
     
-    @State private var recenterTriggered: Bool = false
-    
-    @State private var isExpanded = false
-
-
-
+    @Namespace private var navButtonNS
+        
     var body: some View {
         ZStack{
             MapView
             ActionsView
+            NavigationButton
             FloatingActionButton
         }
         .sheet(isPresented: $showCamera) {
@@ -47,57 +31,41 @@ struct ExploreView: View {
                 handleImage(image: image)
             }
         }
-        
     }
     
     private func handleImage(image: UIImage) {
-        if let location = locationManager.currentLocation {
-            photoService.addPhoto(image: image, location: location)
+        if let location = vm.locationManager.currentLocation {
+            vm.photoService.addPhoto(image: image, location: location)
         }
     }
 }
 
 
 extension ExploreView {
-    
+   
     var MapView: some View {
         RouteMapView(
-            region: region,
-            coordinates: routeService.coordinates,
+            region: vm.region,
+            coordinates: vm.routeService.coordinates,
             polylineColor: UIColor.blue,
             polylinewidth: 4,
-            groupedLogsByLocation: photoService.logsGroupedByLocation,
+            pointAnnotations: vm.pointAnnotations,
             selectedPointAnnotation: $selectedPointAnnotation,
-            recenterTriggered: recenterTriggered
+            recenterTriggered: vm.recenterTriggered
         )
-        .onReceive(locationManager.$currentLocation) { location in
-            guard let location else { return }
-            routeService.append(location)
-            region = MKCoordinateRegion(
-                    center: location.coordinate,
-                    span: region.span
-                )
-        }
         .sheet(item: $selectedPointAnnotation) { annotation in
             CarouselPreview(logs: annotation.logs)
         }
     
     }
     
-    
-    
     var ActionsView: some View {
         VStack {
+            Spacer()
             HStack {
                 Spacer()
                 Button(action: {
-                    if let location = locationManager.currentLocation {
-                        region = MKCoordinateRegion(
-                            center: location.coordinate,
-                            span: region.span
-                        )
-                        recenterTriggered.toggle()
-                    }
+                    vm.recenter()
                 }) {
                     Image(systemName: "scope")
                         .font(.title2)
@@ -109,57 +77,99 @@ extension ExploreView {
                         .fill(Color.blue)
                         .shadow(radius: 1)
                 }
-            }.padding(.trailing, 24)
-            Spacer()
-        }.padding(.top, 25)
+            }
+        }
+        .padding(.trailing, 27)
+        .padding(.bottom, 84)
     }
     
     var FloatingActionButton: some View {
         FABView(
-            isExpanded: $isExpanded,
+            isExpanded: $isFABExpanded,
             menuItems: [
                 FABMenuItem(view: AnyView(
                     PhotosPicker(selection: $selectedItem, matching: .images) {
                         Image(systemName: "photo")
                             .foregroundStyle(Color.white)
-                            
                     }
-                        
                 )),
                 FABMenuItem(view: AnyView(
                     Image(systemName: "camera")
                         .foregroundStyle(Color.white)
                         .onTapGesture {
                             showCamera.toggle()
-                            toggleExpanded()
+                            isFABExpanded = false
                         }
                 )),
             ]
         )
+        .opacity(vm.startNavigation ? 1 : 0)
         .onChange(of: selectedItem) { _, newItem in
-            toggleExpanded()
+            isFABExpanded = false
             Task {
-                if let data = try? await newItem?.loadTransferable(type: Data.self),
-                   let image = UIImage(data: data),
-                   let location = locationManager.currentLocation {
-                    photoService.addPhoto(image: image, location: location)
-                  
-                }
-               
+                await vm.addPhoto(from: newItem)
             }
         }
     }
     
-    func toggleExpanded() {
-        withAnimation(.spring) {
-            isExpanded.toggle()
+    var NavigationButton: some View {
+        VStack {
+            Spacer()
+            HStack {
+                if vm.startNavigation {
+                    Spacer()
+                }
+
+                Button {
+                    withAnimation(.bouncy(duration: 0.4)) {
+                        vm.startNavigation.toggle()
+                    }
+                } label: {
+                    Group {
+                        if vm.startNavigation {
+                            Circle()
+                                .fill(.blue)
+                                .frame(width: 45, height: 45)
+                                .overlay(
+                                    Image(systemName: "pause.fill")
+                                        .foregroundStyle(.white)
+                                        .scaleEffect(1.2)
+                                )
+                        } else {
+                            RoundedRectangle(cornerRadius: 20)
+                                .fill(.blue)
+                                .frame(width: 300, height: 50)
+                                .overlay(
+                                    HStack {
+                                        Image(systemName: "restart.circle.fill")
+                                            .rotationEffect(.degrees(180))
+                                            .scaleEffect(1.5)
+                                        Text("Start Navigation")
+                                            .font(.headline)
+                                    }
+                                    .foregroundStyle(.white)
+                                )
+                        }
+                    }
+                    .matchedGeometryEffect(id: "navButton", in: navButtonNS)
+                    
+                    
+                }
+
+            }
+            .padding(.horizontal, 28)
+            .padding(.bottom, vm.startNavigation ? 135 : 25)
         }
     }
+    
 }
 
 
 #Preview {
-    ExploreView()
-        .environmentObject(LocationManager())
-        .environmentObject(PhotoService())
+    ExploreView(
+        vm: ExploreViewModel(
+            locationManager: LocationManager(),
+            photoService: PhotoService()
+        )
+    )
 }

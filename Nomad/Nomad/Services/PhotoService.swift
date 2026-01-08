@@ -14,9 +14,6 @@ class PhotoService: ObservableObject {
     // TODO: will be picked from DB
     @Published var travelLogs: [TravelLog] = []
     
-    var logsGroupedByLocation: [LocationKey: [TravelLog]] {
-        Dictionary(grouping: travelLogs) { $0.locationKey }
-    }
 
     // TODO: will be doing DB operation here
     func addPhoto(image: UIImage, location: CLLocation) {
@@ -29,7 +26,6 @@ class PhotoService: ObservableObject {
             date: Date(),
             photoData: data
         )
-        
         travelLogs.append(log)
     }
 }

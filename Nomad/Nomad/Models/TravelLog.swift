@@ -27,13 +27,12 @@ extension TravelLog {
     }
 }
 
-
 struct LocationKey: Hashable {
     let lat: Int
     let lon: Int
 
     init(coordinate: CLLocationCoordinate2D, precision: Double = 0.0001) {
-        self.lat = Int(coordinate.latitude / precision)
-        self.lon = Int(coordinate.longitude / precision)
+        self.lat = Int((coordinate.latitude / precision).rounded())
+        self.lon = Int((coordinate.longitude / precision).rounded())
     }
 }
