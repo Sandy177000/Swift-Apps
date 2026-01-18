@@ -9,25 +9,26 @@ import Foundation
 import CoreLocation
 
 class RouteService: ObservableObject {
-    
-    @Published var coordinates: [CLLocationCoordinate2D] = []
-    
+
+    @Published var coordinates: [CodableCoordinate] = []
+
     func append(_ location: CLLocation) {
         guard let last = coordinates.last else {
-            coordinates.append(location.coordinate)
+            coordinates.append(CodableCoordinate(location.coordinate))
             return
         }
 
-        let lastLocation = CLLocation(latitude: last.latitude,
-                                      longitude: last.longitude)
+        let lastLocation = CLLocation(
+            latitude: last.latitude,
+            longitude: last.longitude
+        )
 
         if location.distance(from: lastLocation) > 5 {
-            coordinates.append(location.coordinate)
+            coordinates.append(CodableCoordinate(location.coordinate))
         }
     }
-    
+
     func reset() {
         coordinates.removeAll()
     }
-    
 }

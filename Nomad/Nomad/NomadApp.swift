@@ -9,18 +9,18 @@ import SwiftUI
 
 @main
 struct NomadApp: App {
-
+    @StateObject private var travelLogService = TravelLogService()
     @StateObject private var locationManager = LocationManager()
-    @StateObject private var photoService = PhotoService()
     @StateObject private var authService = AuthService()
+    @StateObject private var journeyStore = JourneyStore()
 
     var body: some Scene {
         WindowGroup {
             if authService.isLoggedIn {
-                RootTabView(
-                    locationManager: locationManager,
-                    photoService: photoService
-                )
+                RootTabView()
+                .environmentObject(locationManager)
+                .environmentObject(travelLogService)
+                .environmentObject(journeyStore)
             } else {
                 LoginView()
                     .environmentObject(authService)

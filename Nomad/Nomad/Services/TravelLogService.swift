@@ -9,14 +9,11 @@ import Foundation
 import SwiftUI
 import CoreLocation
 
-class PhotoService: ObservableObject {
+class TravelLogService: ObservableObject {
     
-    // TODO: will be picked from DB
     @Published var travelLogs: [TravelLog] = []
     
-
-    // TODO: will be doing DB operation here
-    func addPhoto(image: UIImage, location: CLLocation) {
+    func addLog(image: UIImage, location: CLLocation) {
         guard let data = image.jpegData(compressionQuality: 0.8) else { return }
     
         let log = TravelLog(
@@ -27,6 +24,10 @@ class PhotoService: ObservableObject {
             photoData: data
         )
         travelLogs.append(log)
+    }
+    
+    func clearLogs() {
+        travelLogs.removeAll()
     }
 }
 

@@ -10,28 +10,10 @@ import SwiftUI
 
 struct RootTabView: View {
 
-    @EnvironmentObject var locationManager: LocationManager
-    @EnvironmentObject var photoService: PhotoService
-    @EnvironmentObject var authService: AuthService
-
-    @StateObject private var exploreVM: ExploreViewModel
-
-    init(
-        locationManager: LocationManager,
-        photoService: PhotoService
-    ) {
-        _exploreVM = StateObject(
-            wrappedValue: ExploreViewModel(
-                locationManager: locationManager,
-                photoService: photoService
-            )
-        )
-    }
-    
     var body: some View {
         ZStack {
             TabView {
-                ExploreView(vm: exploreVM)
+                ExploreView()
                 .tabItem {
                     Image(systemName: "map")
                     Text("Explore")
@@ -54,8 +36,5 @@ struct RootTabView: View {
 }
 
 #Preview {
-    RootTabView(
-        locationManager: LocationManager(),
-        photoService: PhotoService()
-    )
+    RootTabView()
 }

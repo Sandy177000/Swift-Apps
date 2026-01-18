@@ -39,6 +39,7 @@ struct RouteMapView: UIViewRepresentable {
     
     // overriding updateUIView
     func updateUIView(_ mapView: MKMapView, context: Context) {
+       mapView.showsUserLocation = true
        manageOverlays(mapView)
        manageAnnotations(mapView)
         // Force recenter if triggered
@@ -66,15 +67,11 @@ struct RouteMapView: UIViewRepresentable {
         mapView.addOverlay(polyline)
     }
     
-//    var logsGroupedByLocation: [LocationKey: [TravelLog]] {
-//        Dictionary(grouping: travelLogs) { $0.locationKey }
-//    }
-    
+
     func manageAnnotations(_ mapView: MKMapView) {
         // Remove old photo pins
         mapView.removeAnnotations(mapView.annotations.filter { $0 is PointAnnotation })
         // Add photo pins/annotations list according to location
-//        let annotations = logsGroupedByLocation.map { (_, logs) in PointAnnotation(logs: logs)}
         mapView.addAnnotations(pointAnnotations)
     }
     
@@ -112,6 +109,8 @@ struct RouteMapView: UIViewRepresentable {
             view.image = UIImage(systemName: "camera.fill")
             return view
         }
+        
+
 
         func mapView(_ mapView: MKMapView,
                      didSelect view: MKAnnotationView) {
