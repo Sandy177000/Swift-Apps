@@ -29,9 +29,22 @@
 		02D9E9912EFB0F1700009B75 /* NomadUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NomadUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		02D0A3F32F27E3C0004DEA3D /* Exceptions for "Nomad" folder in "Nomad" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 02D9E9762EFB0F1500009B75 /* Nomad */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		02D9E9792EFB0F1500009B75 /* Nomad */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				02D0A3F32F27E3C0004DEA3D /* Exceptions for "Nomad" folder in "Nomad" target */,
+			);
 			path = Nomad;
 			sourceTree = "<group>";
 		};
@@ -323,6 +336,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "\"We use your location to remember places you visit.\"";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "\"We track journeys you create.\"";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -380,6 +395,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "\"We use your location to remember places you visit.\"";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "\"We track journeys you create.\"";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -401,8 +418,10 @@
 				DEVELOPMENT_TEAM = WUT3LDJ9WL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Nomad/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Nomad;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera permission";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Nomad uses your location to tag photos with where they were taken.\n";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Nomad uses your location to tag photos with where they were taken.\n";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -433,9 +452,11 @@
 				DEVELOPMENT_TEAM = WUT3LDJ9WL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Nomad/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Nomad;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera permission";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Nomad uses your location to tag photos with where they were taken.\nNomad uses your location to tag photos with where they were taken.\nNomad uses your location to tag photos with where they were taken.\nNomad uses your location to tag photos with where they were taken.\n";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Nomad uses your location to tag photos with where they were taken.\n";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Nomad uses your location to tag photos with where they were taken.\n";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

@@ -68,15 +68,6 @@ struct ExploreView: View {
         }
     }
     
-    func handlePickedItem(_ item: PhotosPickerItem) async {
-        guard let contentType = item.supportedContentTypes.first else { return }
-
-        if contentType.conforms(to: .image) {
-            await handleImage(item)
-        } else if contentType.conforms(to: .movie) {
-            await handleVideo(item)
-        }
-    }
 }
 
 

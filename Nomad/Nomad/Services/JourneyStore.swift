@@ -27,6 +27,7 @@ class JourneyStore: ObservableObject {
     func saveJourney(_ journey: JourneySession) {
         journeys.append(journey)
         persist()
+        
     }
 
     private func persist() {
